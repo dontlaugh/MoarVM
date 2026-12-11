@@ -538,6 +538,10 @@ sub parse_file {
         } elsif ($keyword eq 'include:') {
             my $file = shift @$tree;
             $file =~ s/^"|"$//g;
+            # Paths are given from the top of the repository; allow being run
+            # from elsewhere.
+            $file = File::Spec->catfile($FindBin::Bin, File::Spec->updir, $file)
+                unless -e $file;
 
             if ($SEEN{$file}++) {
                 warn "$file already included";
