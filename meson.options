@@ -1,0 +1,33 @@
+# Options for the Meson build of MoarVM. Meson's own options cover the rest
+# of what Configure.pl offered:
+#
+#   --optimize / --debug    -Dbuildtype=..., -Doptimization=..., -Ddebug=...
+#   --static                -Ddefault_library=static
+#   --asan / --ubsan/--tsan -Db_sanitize=address|undefined|thread
+#   --coverage              -Db_coverage=true
+#   --has-libuv etc.        the default: a system library is used if found
+#   (bundled libraries)     --wrap-mode=forcefallback, or
+#                           --force-fallback-for=libuv,libtommath,mimalloc
+
+option('jit', type: 'feature', value: 'auto',
+  description: 'Build the JIT compiler (x86-64 only)')
+option('nativecall', type: 'combo', choices: ['dyncall', 'libffi'], value: 'dyncall',
+  description: 'Library that NativeCall is built on')
+option('mimalloc', type: 'feature', value: 'auto',
+  description: 'Use mimalloc instead of the C library malloc')
+option('zstd', type: 'feature', value: 'auto',
+  description: 'Use zstd for heap snapshots (heap snapshot format 3)')
+option('cgoto', type: 'feature', value: 'auto',
+  description: 'Use computed goto for interpreter dispatch')
+option('tracing', type: 'boolean', value: false,
+  description: 'Build an interpreter that traces every op (implies no computed goto)')
+option('relocatable', type: 'boolean', value: false,
+  description: 'Look up libmoar relative to the moar executable')
+option('telemeh', type: 'boolean', value: false,
+  description: 'Build support for the fine-grained internal event logger')
+option('valgrind', type: 'boolean', value: false,
+  description: 'Include Valgrind client requests for moar\'s own allocators')
+option('dtrace', type: 'boolean', value: false,
+  description: 'Include DTrace trace points')
+option('mastdir', type: 'string', value: 'share/nqp/lib/MAST',
+  description: 'Where to install the MAST library, relative to the prefix')

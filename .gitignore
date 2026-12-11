@@ -34,7 +34,8 @@ Makefile
 3rdparty/libatomic_ops/tests/list_atomic.i
 3rdparty/dyncall/ConfigVars
 3rdparty/dyncall/Makefile.config
-src/gen/
+src/gen/*
+!src/gen/meson.build
 *.la
 *.obj
 *.exe
