@@ -6,6 +6,8 @@ constant $EXT_BASE = 1024;
 constant $EXT_CU_LIMIT = 1024;
 
 # Figures out the various flags for an operand type.
+# (Users of this pick the captures out of the match one by one, rather than
+# destructuring it in a signature, so that Raku++ can run this script too.)
 grammar OperandFlag {
     token TOP {
         | <rw> '(' [ <type> | <type_var> ] ')'
@@ -72,7 +74,10 @@ class Op {
         }
     }
     method generate_arg($operand, $i) {
-        if OperandFlag.parse($operand) -> (:$rw, :$type, :$type_var, :$special) {
+        if OperandFlag.parse($operand) -> $match {
+            my $rw      = $match<rw>;
+            my $type    = $match<type>;
+            my $special = $match<special>;
             if !$rw {
                 if $type {
                     $type ~ ' $op' ~ $i
@@ -115,7 +120,10 @@ class Op {
         'nqp::writenum($bytecode, nqp::add_i($elems, ' ~ $pos ~ '), ' ~ $var ~ ', 13)'
     }
     method generate_operand($operand, $i, $offset is rw) {
-        if OperandFlag.parse($operand) -> (:$rw, :$type, :$type_var, :$special) {
+        if OperandFlag.parse($operand) -> $match {
+            my $rw      = $match<rw>;
+            my $type    = $match<type>;
+            my $special = $match<special>;
             if !$rw {
                 if ($type // '') eq 'int64' {
                     makewriteuint($offset, 8, '$op' ~ $i)
@@ -194,6 +202,10 @@ class Op {
 }
 
 sub MAIN($file = "src/core/oplist") {
+    # All the paths here are given from the top of the repository, so work
+    # from there wherever we were started.
+    chdir $*PROGRAM.parent.parent;
+
     # Parse the ops file to get the various ops.
     my @ops = parse_ops($file);
     say "Parsed {+@ops} total ops from src/core/oplist";
@@ -516,13 +528,13 @@ sub mark_spans(@ops) {
         for @spans {
             if .<count> == 1 {
                 @pieces.push: qq:to/CODE/;
-                    } else if (op == $_.<start>) \{
+                    } else if (op == { .<start> }) \{
                         return "{ .<mark> }";
                     CODE
             }
             else {
                 @pieces.push: qq:to/CODE/;
-                    } else if (op >= $_.<start> && op < { .<start> + .<count> }) \{
+                    } else if (op >= { .<start> } && op < { .<start> + .<count> }) \{
                         return "{ .<mark> }";
                     CODE
             }
@@ -569,7 +581,10 @@ my %rwflags = (
     wl => 'MVM_operand_write_lex'
 );
 sub operand_flags($operand) {
-    if OperandFlag.parse($operand) -> (:$rw, :$type, :$type_var, :$special) {
+    if OperandFlag.parse($operand) -> $match {
+        my $rw      = $match<rw>;
+        my $type    = $match<type>;
+        my $special = $match<special>;
         if $rw {
             %rwflags{$rw} ~ ' | ' ~ ($type ?? "MVM_operand_$type" !! 'MVM_operand_type_var')
         }
@@ -601,7 +616,10 @@ sub operand_flags($operand) {
 }
 
 sub operand_flags_values($operand) {
-    if OperandFlag.parse($operand) -> (:$rw, :$type, :$type_var, :$special) {
+    if OperandFlag.parse($operand) -> $match {
+        my $rw      = $match<rw>;
+        my $type    = $match<type>;
+        my $special = $match<special>;
         if $rw {
             $value_map{%rwflags{$rw}} +| $value_map{($type ?? "MVM_operand_$type" !! 'MVM_operand_type_var')}
         }
