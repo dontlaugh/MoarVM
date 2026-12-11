@@ -1,0 +1,8 @@
+[wrap-git]
+url = https://github.com/MoarVM/libuv.git
+revision = dcd3a3f417b1d7dc3a5180c63c47d9e0e3819560
+depth = 1
+patch_directory = libuv
+
+[provide]
+libuv = libuv_dep

@@ -1,0 +1,8 @@
+[wrap-git]
+url = https://github.com/MoarVM/libtommath
+revision = 87c5876fb11071acc17e012e98becb9cf2b5165b
+depth = 1
+patch_directory = libtommath
+
+[provide]
+libtommath = libtommath_dep

@@ -1,0 +1,5 @@
+[wrap-git]
+url = https://github.com/MoarVM/cmp.git
+revision = 3c5a72eb57bf662c5f9e353d5a3856185a82a35e
+depth = 1
+patch_directory = cmp

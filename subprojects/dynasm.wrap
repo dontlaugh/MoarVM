@@ -1,0 +1,5 @@
+[wrap-git]
+url = https://github.com/MoarVM/dynasm.git
+revision = 847ea5d910c706cc7b69bffe0a5f0567fd2b15bd
+depth = 1
+patch_directory = dynasm

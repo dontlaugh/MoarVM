@@ -1,0 +1,8 @@
+[wrap-git]
+url = https://github.com/microsoft/mimalloc.git
+revision = 1ed67b5156a763441d2ec3c20221a7b3cd866129
+depth = 1
+patch_directory = mimalloc
+
+[provide]
+mimalloc = mimalloc_dep

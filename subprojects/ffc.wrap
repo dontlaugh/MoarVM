@@ -1,0 +1,5 @@
+[wrap-git]
+url = https://github.com/kolemannix/ffc.h.git
+revision = 7e85c6d11a0289d5eead7c1404de8203c52f8cf8
+depth = 1
+patch_directory = ffc

@@ -1,0 +1,5 @@
+[wrap-git]
+url = https://github.com/Nicoshev/rapidhash
+revision = bc4b4baa48a15ff52ff4725e1ccdcda62815221c
+depth = 1
+patch_directory = rapidhash

@@ -1,0 +1,5 @@
+[wrap-git]
+url = https://github.com/vitaut/zmij
+revision = d1682cb47e67474319ed146d3ca2c0e1a70f9429
+depth = 1
+patch_directory = zmij
